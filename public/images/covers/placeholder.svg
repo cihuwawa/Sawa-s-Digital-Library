@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="Sampul tidak tersedia">
+  <rect width="300" height="450" fill="#f5f5fa"/>
+  <rect x="48" y="42" width="204" height="366" rx="12" fill="#fff" stroke="#242238" stroke-width="6"/>
+  <path d="M150 130v150m-55-75h110" stroke="#242238" stroke-width="12" stroke-linecap="round"/>
+  <text x="150" y="338" text-anchor="middle" fill="#242238" font-family="sans-serif" font-size="20">Sampul tidak tersedia</text>
+</svg>

@@ -1,0 +1,25 @@
+<?php
+
+return [
+    0 => 'images/covers/01_absolute_justice.jpg',
+    1 => 'images/covers/02_cinderella_addiction.jpg',
+    2 => 'images/covers/03_the_dead_returns.jpg',
+    3 => 'images/covers/04_holy_mother.jpg',
+    4 => 'images/covers/05_scheduled_suicide_day.jpg',
+    5 => 'images/covers/06_girls_in_the_dark.jpg',
+    6 => 'images/covers/07_real_face.jpg',
+    7 => 'images/covers/08_weathering_with_you.jpg',
+    8 => 'images/covers/09_kimino_nawa.jpg',
+    9 => 'images/covers/10_be_with_you.jpg',
+    10 => 'images/covers/11_anatomical_shape_of_a_heart.jpg',
+    11 => 'images/covers/12_penance.jpg',
+    12 => 'images/covers/13_confession.jpg',
+    13 => 'images/covers/14_epiphany.jpg',
+    14 => 'images/covers/15_second_sister.jpg',
+    15 => 'images/covers/16_my_brilliant_life.jpg',
+    16 => 'images/covers/17_bumi.jpg',
+    17 => 'images/covers/18_laut_bercerita.jpg',
+    18 => 'images/covers/19_dallergurt.jpg',
+    19 => 'images/covers/20_frozen_dead_glace.jpg',
+    'placeholder' => 'images/covers/placeholder.svg',
+];
