@@ -438,14 +438,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const bookSelect = document.getElementById('borrow-book-select');
     const borrowSubmit = document.getElementById('borrow-submit');
     const availableBooks = books.filter(book => book.available > 0);
-    const requestedBook = Number(new URLSearchParams(window.location.search).get('book'));
+    const requestedBookId = new URLSearchParams(window.location.search).get('book');
+    const requestedBook = availableBooks.find(book => String(book.id) === requestedBookId);
     bookSelect.innerHTML = availableBooks.map(book => '<option value="' + book.id + '">' + book.title + ' — ' + book.author + '</option>').join('');
     if (!availableBooks.length) {
       bookSelect.innerHTML = '<option value="">Tidak ada buku tersedia</option>';
       borrowSubmit.disabled = true;
       bookSelect.disabled = true;
-    } else if (availableBooks.some(book => book.id === requestedBook)) {
-      bookSelect.value = String(requestedBook);
+    } else if (requestedBook) {
+      bookSelect.value = String(requestedBook.id);
     }
     const borrowDateInput = document.getElementById('borrow-date');
     const durationSelect = document.getElementById('borrow-duration');
@@ -453,11 +454,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const monthNames = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
     const previewCover = document.getElementById('preview-cover');
     function updatePreview() {
-      const selected = availableBooks.find(b => b.id === Number(bookSelect.value)) || availableBooks[0];
+      const selected = availableBooks.find(b => String(b.id) === String(bookSelect.value)) || availableBooks[0];
       if (!selected) return;
       if (selected.coverImage) previewCover.src = selected.coverImage;
       previewCover.alt = 'Sampul ' + selected.title;
-      document.getElementById('preview-year').textContent = selected.year || '—';
       document.getElementById('preview-title').textContent = selected.title;
       document.getElementById('preview-author').textContent = selected.author;
       document.getElementById('preview-category').textContent = selected.category;

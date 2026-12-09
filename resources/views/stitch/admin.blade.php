@@ -246,7 +246,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span>Admin Perpustakaan</span>
             </span>
             <h1 class="font-headline text-headline-lg text-light-primary leading-tight" data-design-text-token="headline-lg">
-              Sawa Kirana
+              {{ Auth::user()->name }}
             </h1>
             <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
               @sawa_admin • Pengelola Sawa&#39;s Digital Library
@@ -291,7 +291,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex flex-col">
               <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Buku</span>
-              <span id="stat-total-buku" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">100 buku</span>
+              <span id="stat-total-buku" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">{{ $stats['books'] }} buku</span>
             </div>
           </article>
 
@@ -301,7 +301,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex flex-col">
               <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Anggota</span>
-              <span id="stat-total-anggota" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">20 orang</span>
+              <span id="stat-total-anggota" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">{{ $stats['members'] }} orang</span>
             </div>
           </article>
 
@@ -311,7 +311,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex flex-col">
               <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sedang Dipinjam</span>
-              <span id="stat-sedang-dipinjam" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">8 buku</span>
+              <span id="stat-sedang-dipinjam" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">{{ $stats['borrowed'] }} buku</span>
             </div>
           </article>
 
@@ -321,7 +321,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex flex-col">
               <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Permintaan Peminjaman</span>
-              <span id="stat-permintaan" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">3 menunggu</span>
+              <span id="stat-permintaan" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">{{ $stats['pending'] }} menunggu</span>
             </div>
           </article>
         </div>
@@ -406,6 +406,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Add/Edit Category Box -->
             <form id="form-kategori" class="rounded-lg bg-light-surface-container-low border-2 border-light-primary p-gutter-md flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm">
+              @csrf
               <div class="flex-1 flex flex-col gap-gutter-xs">
                 <label for="cat-name-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Nama Kategori</label>
                 <input id="cat-name-input" type="text" required placeholder="Contoh: Fiksi Ilmiah &amp; Fantasi" class="w-full px-4 py-2 rounded-full bg-light-surface text-light-on-surface placeholder:text-light-outline border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md">
@@ -439,54 +440,126 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </h3>
             </div>
 
-            <!-- CRUD Buku Form (Judul, Penulis, Sampul, Kategori, Tahun Terbit, Deskripsi, Stok) -->
-            <form id="form-buku" class="rounded-lg bg-light-surface-container-low border-2 border-light-primary p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
-              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
-                <label for="book-title-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Judul Buku</label>
-                <input id="book-title-input" type="text" required placeholder="Contoh: Bumi Manusia" class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md">
-              </div>
-              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
-                <label for="book-author-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Nama Penulis</label>
-                <input id="book-author-input" type="text" required placeholder="Contoh: Pramoedya Ananta Toer" class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md">
-              </div>
-              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
-                <label for="book-cover-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Sampul Buku (Warna / Label)</label>
-                <select id="book-cover-input" class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md">
-                  <option value="pop-pink">Sampul Pop Pink</option>
-                  <option value="pop-yellow">Sampul Pop Yellow</option>
-                  <option value="pop-blue">Sampul Pop Blue</option>
-                  <option value="pop-green">Sampul Pop Green</option>
-                  <option value="pop-purple">Sampul Pop Purple</option>
-                  <option value="pop-coral">Sampul Pop Coral</option>
-                </select>
-              </div>
-              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
-                <label for="book-cat-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Kategori Buku</label>
-                <select id="book-cat-input" class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md"></select>
-              </div>
-              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
-                <label for="book-year-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Tahun Terbit</label>
-                <input id="book-year-input" type="number" min="1900" max="2030" required placeholder="2020" class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md tabular-nums">
-              </div>
-              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
-                <label for="book-stock-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Jumlah Stok Buku</label>
-                <input id="book-stock-input" type="number" min="0" max="999" required placeholder="5" class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md tabular-nums">
-              </div>
-              <div class="md:col-span-9 flex flex-col gap-gutter-xs">
-                <label for="book-desc-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Deskripsi Buku</label>
-                <input id="book-desc-input" type="text" required placeholder="Ringkasan singkat isi buku..." class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md">
-              </div>
-              <div class="md:col-span-3 flex items-end gap-gutter-xs">
-                <button id="book-submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-pop-yellow text-on-pop-yellow border-2 border-light-primary font-label text-label-lg hover:bg-pop-green hover:text-on-pop-green transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
-                  <span id="book-submit-label">Tambah Buku</span>
-                </button>
-                <button id="book-cancel-btn" type="button" class="hidden px-3 py-2 rounded-full bg-light-surface text-light-primary border-2 border-light-primary font-label text-label-sm" data-design-text-token="label-sm">
-                  Batal
-                </button>
-              </div>
-            </form>
+            <!-- CRUD Buku Form (Judul, Penulis, Kategori, Tahun Terbit, Deskripsi, Stok) -->
+             <form id="form-buku" method="POST" enctype="multipart/form-data" class="rounded-lg bg-light-surface-container-low border-2 border-light-primary p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
+                @csrf
 
+                <!-- Judul Buku -->
+                <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                    <label for="book-title-input" class="font-label text-label-sm text-light-primary">
+                        Judul Buku
+                    </label>
+                    <input
+                        id="book-title-input"
+                        type="text"
+                        required
+                        placeholder="Contoh: Bumi Manusia"
+                        class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none font-body text-body-md">
+                </div>
+
+                <!-- Nama Penulis -->
+                <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                    <label for="book-author-input" class="font-label text-label-sm text-light-primary">
+                        Nama Penulis
+                    </label>
+                    <input
+                        id="book-author-input"
+                        type="text"
+                        required
+                        placeholder="Contoh: Pramoedya Ananta Toer"
+                        class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none font-body text-body-md">
+                </div>
+
+                <!-- Bahasa Buku -->
+                <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                    <label for="book-language-input" class="font-label text-label-sm text-light-primary">
+                        Bahasa Buku
+                    </label>
+                    <input
+                        id="book-language-input"
+                        type="text"
+                        required
+                        placeholder="Contoh: Indonesia"
+                        class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none font-body text-body-md">
+                </div>
+
+                <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                    <label for="book-cover-upload" class="font-label text-label-sm text-light-primary">Sampul Buku</label>
+                    <input id="book-cover-upload" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none font-body text-body-md">
+                </div>
+
+                <!-- Kategori Buku -->
+                <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                    <label for="book-cat-input" class="font-label text-label-sm text-light-primary">
+                        Kategori Buku
+                    </label>
+                    <select
+                        id="book-cat-input"
+                        class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none font-body text-body-md">
+                    </select>
+                </div>
+
+                <!-- Tahun Terbit -->
+                <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                    <label for="book-year-input" class="font-label text-label-sm text-light-primary">
+                        Tahun Terbit
+                    </label>
+                    <input
+                        id="book-year-input"
+                        type="number"
+                        min="1"
+                        max="2100"
+                        required
+                        placeholder="2020"
+                        class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none font-body text-body-md tabular-nums">
+                </div>
+
+                <!-- Jumlah Stok -->
+                <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                    <label for="book-stock-input" class="font-label text-label-sm text-light-primary">
+                        Jumlah Stok Buku
+                    </label>
+                    <input
+                        id="book-stock-input"
+                        type="number"
+                        min="0"
+                        max="999"
+                        required
+                        placeholder="5"
+                        class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none font-body text-body-md tabular-nums">
+                </div>
+
+                <!-- Deskripsi Buku -->
+                <div class="md:col-span-9 flex flex-col gap-gutter-xs">
+                    <label for="book-desc-input" class="font-label text-label-sm text-light-primary">
+                        Deskripsi Buku
+                    </label>
+                    <input
+                        id="book-desc-input"
+                        type="text"
+                        placeholder="Ringkasan singkat isi buku..."
+                        class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none font-body text-body-md">
+                </div>
+
+                <!-- Tombol -->
+                <div class="md:col-span-3 flex items-end gap-gutter-xs">
+                    <button
+                        id="book-submit-btn"
+                        type="submit"
+                        class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-pop-yellow text-on-pop-yellow border-2 border-light-primary font-label text-label-lg hover:bg-pop-green hover:text-on-pop-green transition-colors duration-state-change ease-state-change">
+
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                        <span id="book-submit-label">Tambah Buku</span>
+                    </button>
+
+                    <button
+                        id="book-cancel-btn"
+                        type="button"
+                        class="hidden px-3 py-2 rounded-full bg-light-surface text-light-primary border-2 border-light-primary font-label text-label-sm">
+                        Batal
+                    </button>
+                </div>
+            </form>
             <div class="flex justify-end">
               <span id="book-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 buku tercatat</span>
             </div>
@@ -507,7 +580,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- CRUD Anggota Form (Nama lengkap, Nomor identitas anggota, Email, Nomor HP, Password akun) -->
             <form id="form-anggota" class="rounded-lg bg-light-surface-container-low border-2 border-light-primary p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
-              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+            @csrf  
+            <div class="md:col-span-4 flex flex-col gap-gutter-xs">
                 <label for="member-name-input" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Nama Lengkap</label>
                 <input id="member-name-input" type="text" required placeholder="Contoh: Rina Putri" class="w-full px-3.5 py-2 rounded-md bg-light-surface text-light-on-surface border-2 border-light-primary focus:border-pop-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-pop-yellow font-body text-body-md">
               </div>
@@ -796,8 +870,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           row.className = "py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md";
           row.innerHTML =
             '<div class="flex items-start gap-gutter-md">' +
-              '<div class="w-10 h-14 rounded-sm border-2 border-light-primary bg-' + b.cover + ' shrink-0 flex items-center justify-center">' +
-                '<span class="material-symbols-outlined text-title-md text-on-' + b.cover + '" aria-hidden="true">menu_book</span>' +
+              '<div class="w-10 h-14 rounded-sm border-2 border-light-primary bg-' + b.cover + ' shrink-0 flex items-center justify-center overflow-hidden">' +
+                '<img src="' + b.coverImage + '" alt="Sampul ' + b.title + '" onerror="this.onerror=null;this.src=\'{{ asset(config('stitch_covers.placeholder')) }}\'" class="w-full h-full object-cover" />' +
               '</div>' +
               '<div class="flex flex-col gap-0.5">' +
                 '<div class="flex flex-wrap items-center gap-2">' +
@@ -826,7 +900,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const b = books[editingBookIndex];
             document.getElementById("book-title-input").value = b.title;
             document.getElementById("book-author-input").value = b.author;
-            document.getElementById("book-cover-input").value = b.cover || 'pop-pink';
+            document.getElementById("book-language-input").value = b.language;
             document.getElementById("book-cat-input").value = b.category;
             document.getElementById("book-year-input").value = b.year;
             document.getElementById("book-stock-input").value = b.stock;
@@ -858,9 +932,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         this.querySelectorAll('[name="_method"]').forEach(el=>el.remove());
         if (editing) { const h=document.createElement('input'); h.type='hidden'; h.name='_method'; h.value='PUT'; this.append(h); }
         document.getElementById('book-title-input').name='title'; document.getElementById('book-author-input').name='author';
+        document.getElementById('book-language-input').name='language';
+        document.getElementById('book-cover-upload').name='cover_image';
         document.getElementById('book-cat-input').name='category_id'; document.getElementById('book-year-input').name='published_year';
         document.getElementById('book-stock-input').name='stock'; document.getElementById('book-desc-input').name='description';
-        document.getElementById('book-cover-input').name='cover_color';
         document.getElementById('book-cat-input').value = @json($categories->pluck('id','name'))[document.getElementById('book-cat-input').value] || '';
       });
 
